@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { SERVICE_DISCIPLINES, UI_COPY } from '../data/siteContent';
 import type { Language } from '../types/content';
+import { OptimizedImage } from './OptimizedImage';
 
 interface ServicesSectionProps {
   lang: Language;
@@ -21,7 +22,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   };
 
   return (
-    <section id="services" className="scroll-mt-24 bg-[#EFE8DC]/45 py-20 lg:py-28">
+    <section id="services" className="section-defer scroll-mt-24 bg-[#EFE8DC]/45 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Section Intro */}
         <div className="max-w-3xl">
@@ -49,15 +50,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 {/* Photo Container */}
                 <div
                   className={`overflow-hidden rounded-xl bg-[#EFE8DC] lg:col-span-6 ${
-                    isReversed ? 'lg:order-2' : 'lg:order-1'
-                  }`}
+                    idx === 0
+                      ? 'animate-float-gentle'
+                      : idx === 1
+                        ? 'animate-float-delayed-2'
+                        : ''
+                  } ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}
                 >
                   <div className="group relative aspect-[4/3] h-full w-full overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={service.image}
                       alt={service.imageAlt[lang]}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
+                      width={1200}
+                      height={896}
+                      sizes="(max-width: 1024px) 100vw, 46vw"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>

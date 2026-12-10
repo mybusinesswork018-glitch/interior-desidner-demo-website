@@ -20,6 +20,7 @@
     font-family: var(--font-sans);
     background-color: #FAF7F2;
     color: #1E1D1B;
+    text-rendering: optimizeSpeed;
   }
 
   h1, h2, h3, .font-display {
@@ -47,6 +48,51 @@
   }
 }
 
+/* Defer off-screen rendering cost for faster initial paint */
+.section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Continuous gentle vertical floating animations (12px travel, 3.8s-4.8s, ease-in-out) */
+@keyframes kpFloatVertical {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes kpFloatHero {
+  0%, 100% {
+    transform: translate3d(0, 6px, 0) scale(1.035);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.035);
+  }
+}
+
+.animate-float-hero {
+  animation: kpFloatHero 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-gentle {
+  animation: kpFloatVertical 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delayed-1 {
+  animation: kpFloatVertical 4.6s ease-in-out -1.4s infinite;
+  will-change: transform;
+}
+
+.animate-float-delayed-2 {
+  animation: kpFloatVertical 3.9s ease-in-out -2.2s infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -55,5 +101,12 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .animate-float-hero,
+  .animate-float-gentle,
+  .animate-float-delayed-1,
+  .animate-float-delayed-2 {
+    animation: none !important;
+    transform: none !important;
   }
 }

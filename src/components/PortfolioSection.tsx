@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { PORTFOLIO_PROJECTS, UI_COPY } from '../data/siteContent';
 import type { Language, PortfolioCategory, PortfolioProject } from '../types/content';
+import { OptimizedImage } from './OptimizedImage';
 
 interface PortfolioSectionProps {
   lang: Language;
@@ -58,7 +59,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang }) => {
   };
 
   return (
-    <section id="portfolio" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="portfolio" className="section-defer scroll-mt-24 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header + Filter Bar */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -124,11 +125,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang }) => {
                       isFeatureSpan ? 'aspect-[16/9]' : 'aspect-[4/3]'
                     }`}
                   >
-                    <img
+                    <OptimizedImage
                       src={project.image}
                       alt={project.imageAlt[lang]}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
+                      width={1200}
+                      height={896}
+                      sizes={isFeatureSpan ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
@@ -202,10 +204,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang }) => {
 
             {/* Image Viewport */}
             <div className="relative flex-1 overflow-hidden bg-[#141210]">
-              <img
+              <OptimizedImage
                 src={activeProject.image}
                 alt={activeProject.imageAlt[lang]}
-                referrerPolicy="no-referrer"
+                width={1200}
+                height={896}
+                sizes="90vw"
+                priority
                 className="max-h-[58vh] w-full object-contain"
               />
 

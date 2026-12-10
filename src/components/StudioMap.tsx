@@ -211,6 +211,29 @@ const StudioMapInner: React.FC<{ lang: Language; quotaExceeded: boolean }> = ({
 
 export const StudioMap: React.FC<StudioMapProps> = ({ lang, quotaExceeded }) => {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   if (!apiKey) {
     return (
@@ -233,13 +256,24 @@ export const StudioMap: React.FC<StudioMapProps> = ({ lang, quotaExceeded }) => 
   }
 
   return (
-    <APIProvider
-      apiKey={apiKey}
-      language={lang === 'gu' ? 'gu' : lang === 'hi' ? 'hi' : 'en'}
-      region="IN"
-      libraries={['places', 'marker']}
-    >
-      <StudioMapInner lang={lang} quotaExceeded={quotaExceeded} />
-    </APIProvider>
+    <div ref={hostRef} className="min-h-[320px] sm:min-h-[350px]">
+      {shouldLoadMap ? (
+        <APIProvider
+          apiKey={apiKey}
+          language={lang === 'gu' ? 'gu' : lang === 'hi' ? 'hi' : 'en'}
+          region="IN"
+          libraries={['places', 'marker']}
+        >
+          <StudioMapInner lang={lang} quotaExceeded={quotaExceeded} />
+        </APIProvider>
+      ) : (
+        <div className="flex h-[320px] flex-col items-center justify-center rounded-xl border border-[#1E1D1B]/12 bg-[#EFE8DC]/60 p-6 text-center sm:h-[350px]">
+          <MapPin className="h-6 w-6 text-[#B8965A]" />
+          <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#4C4740]">
+            {BUSINESS_INFO.address[lang]}
+          </p>
+        </div>
+      )}
+    </div>
   );
 };

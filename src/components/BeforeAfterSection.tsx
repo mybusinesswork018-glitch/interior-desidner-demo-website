@@ -2,6 +2,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { Check, MoveHorizontal } from 'lucide-react';
 import { TRANSFORMATION_PROJECTS, UI_COPY } from '../data/siteContent';
 import type { Language } from '../types/content';
+import { OptimizedImage } from './OptimizedImage';
 
 interface BeforeAfterSectionProps {
   lang: Language;
@@ -242,7 +243,7 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({ lang }) 
   return (
     <section
       id="before-after"
-      className="scroll-mt-24 bg-[#1E1D1B] py-20 text-[#FAF7F2] lg:py-28"
+      className="section-defer scroll-mt-24 bg-[#1E1D1B] py-20 text-[#FAF7F2] lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
@@ -300,11 +301,13 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({ lang }) 
               className="relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-white/15 bg-[#141210] shadow-2xl touch-none"
             >
               {/* AFTER Layer (Base full width) */}
-              <img
+              <OptimizedImage
                 src={activeProject.afterImage}
                 alt={activeProject.afterAlt[lang]}
+                width={1200}
+                height={896}
+                sizes="(max-width: 1024px) 100vw, 66vw"
                 draggable={false}
-                referrerPolicy="no-referrer"
                 className="pointer-events-none h-full w-full object-cover"
               />
 
@@ -321,11 +324,13 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({ lang }) 
                     caption={UI_COPY.beforeAfter.blueprintCaptionBefore[lang]}
                   />
                 ) : (
-                  <img
+                  <OptimizedImage
                     src={activeProject.beforeImage}
                     alt={activeProject.beforeAlt[lang]}
+                    width={1200}
+                    height={896}
+                    sizes="(max-width: 1024px) 100vw, 66vw"
                     draggable={false}
-                    referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />
                 )}

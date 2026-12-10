@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { BUSINESS_INFO, STUDIO_IMAGES, UI_COPY } from '../data/siteContent';
 import type { Language } from '../types/content';
+import { OptimizedImage } from './OptimizedImage';
 
 interface AboutSectionProps {
   lang: Language;
@@ -9,7 +10,7 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
   return (
-    <section id="about" className="scroll-mt-24 py-20 lg:py-28">
+    <section id="about" className="section-defer scroll-mt-24 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Copy Column */}
@@ -76,12 +77,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
 
           {/* Architectural Visual Column */}
           <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[340px] overflow-hidden rounded-2xl border border-[#1E1D1B]/10 bg-[#EFE8DC] lg:min-h-[480px]">
-              <img
+            <div className="animate-float-delayed-1 relative h-full min-h-[340px] overflow-hidden rounded-2xl border border-[#1E1D1B]/10 bg-[#EFE8DC] shadow-[0_14px_34px_rgba(30,29,27,0.06)] lg:min-h-[480px]">
+              <OptimizedImage
                 src={STUDIO_IMAGES.afterLiving}
                 alt="Warm ivory limewash living room interior curated by KP Interior"
-                loading="lazy"
-                referrerPolicy="no-referrer"
+                width={1200}
+                height={896}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1E1D1B]/75 via-[#1E1D1B]/25 to-transparent p-6">

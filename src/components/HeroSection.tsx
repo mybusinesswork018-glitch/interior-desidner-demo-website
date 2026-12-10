@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowDownRight, ArrowRight, Phone } from 'lucide-react';
 import { BUSINESS_INFO, STUDIO_IMAGES, UI_COPY } from '../data/siteContent';
 import type { Language } from '../types/content';
+import { OptimizedImage } from './OptimizedImage';
 
 interface HeroSectionProps {
   lang: Language;
@@ -15,11 +16,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
     >
       {/* Full-bleed luxury interior photography */}
       <div className="absolute inset-0">
-        <img
+        <OptimizedImage
           src={STUDIO_IMAGES.heroLiving}
           alt="KP Interior luxury living room design in warm ivory, walnut, and brass"
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-center"
+          width={1376}
+          height={768}
+          sizes="100vw"
+          priority
+          className="h-full w-full object-cover object-center animate-float-hero"
         />
         {/* Measured dark contrast scrim ensuring >=4.5:1 legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#161411]/92 via-[#161411]/55 to-[#161411]/30" />
